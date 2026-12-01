@@ -101,6 +101,17 @@ pub fn print_diagnostic(prefix: &str, msg: std::fmt::Arguments<'_>) {
     let _ = std::io::stderr().write_all(line.as_bytes());
 }
 
+/// Write a `--debug` line to stderr, used by [`crate::show_debug!`].
+///
+/// Like GNU, a line that can't be written sets exit code 1 but doesn't stop
+/// the utility.
+pub fn print_debug_line(msg: std::fmt::Arguments<'_>) {
+    let line = format!("{msg}\n");
+    if std::io::stderr().write_all(line.as_bytes()).is_err() {
+        set_exit_code(1);
+    }
+}
+
 /// Result type that should be returned by all utils.
 pub type UResult<T> = Result<T, Box<dyn UError>>;
 

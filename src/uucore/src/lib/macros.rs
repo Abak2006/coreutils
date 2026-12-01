@@ -185,3 +185,24 @@ macro_rules! show_warning_caps(
         $crate::error::print_diagnostic("WARNING: ", format_args!($($args)+));
     })
 );
+
+/// Print a `--debug` line to stderr, prefixed with the utility's name.
+///
+/// If the line can't be written, the exit code is set to 1, like GNU.
+///
+/// # Examples
+///
+/// ```
+/// # #[macro_use]
+/// # extern crate uucore;
+/// # fn main() {
+/// // outputs <name>: input string: foo
+/// show_debug!("input string: {}", "foo");
+/// # }
+/// ```
+#[macro_export]
+macro_rules! show_debug(
+    ($($args:tt)+) => ({
+        $crate::error::print_debug_line(format_args!("{}: {}", $crate::util_name(), format_args!($($args)+)));
+    })
+);
